@@ -1,130 +1,188 @@
 <div align="center">
 
+<img src="apps/web/src/app/icon.svg" width="96" alt="BrainBridge logo">
+
 # BrainBridge
 
-**AI-assisted organizational knowledge capture, verification, continuity risk tracking, and handover platform.**
+### People leave. Knowledge shouldn’t.
 
-*"People leave. Knowledge shouldn't."*
+Capture what experts know, have it verified, and hand it to the person who takes over.
 
-[![Live App](https://img.shields.io/badge/Live%20App-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://brainbridge-nu.vercel.app)
-[![API Health](https://img.shields.io/badge/API%20Health-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://brainbridge-drkv.onrender.com/api/healthz)
-[![Database](https://img.shields.io/badge/Database-Neon%20pgvector-00E599?style=for-the-badge&logo=postgresql&logoColor=black)](https://console.neon.tech/)
-[![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?style=flat-square&logo=nextdotjs)](apps/web/package.json)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)](apps/api/requirements.txt)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B%20pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)](apps/api/app/schema.sql)
+[![Open the live app](https://img.shields.io/badge/Open_the_live_app-25836E?style=for-the-badge&logo=vercel&logoColor=white)](https://brainbridge-nu.vercel.app)
+[![5-minute demo](https://img.shields.io/badge/5--minute_demo-1A2532?style=for-the-badge&logo=readme&logoColor=white)](docs/DEMO.md)
+[![Run it locally](https://img.shields.io/badge/Run_it_locally-E8960F?style=for-the-badge&logo=gnubash&logoColor=white)](#quick-start)
 
-[Live Login](https://brainbridge-nu.vercel.app/login) · [API Health Check](https://brainbridge-drkv.onrender.com/api/healthz) · [Proxied Health Check](https://brainbridge-nu.vercel.app/api/healthz) · [Demo Walkthrough](docs/DEMO.md) · [Deployment Guide](docs/DEPLOYMENT.md)
+![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![PostgreSQL and pgvector](https://img.shields.io/badge/PostgreSQL_16-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+
+[How it works](#how-it-works) · [Features](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Deployment](#deployment) · [Tests](#tests) · [Docs](#documentation)
 
 </div>
 
 ---
 
-## Table of Contents
+When an experienced person leaves a team, the documents stay and the know-how goes: which alert matters, who to call at night, what to do when the usual steps fail.
 
-- [Live Deployment](#live-deployment)
-- [Architecture](#architecture)
-- [Key Capabilities](#key-capabilities)
-- [Repository Layout](#repository-layout)
-- [Quick Start (Local Development)](#quick-start-local-development)
-- [Environment Configuration](#environment-configuration)
-- [Production Deployment (Vercel + Render + Neon)](#production-deployment-vercel--render--neon)
-- [Testing & Verification](#testing--verification)
-- [Documentation Index](#documentation-index)
+**BrainBridge finds that knowledge before it leaves.** It shows where a team depends on one person, interviews that person, has a colleague verify the result, and guides a successor until they can prove they are ready. Everyone else can then ask questions and get answers with sources.
 
----
+## How it works
 
-## Live Deployment
+```mermaid
+flowchart LR
+    R["⚠️ Find the risk<br/>Manager"] --> C["🎙️ Capture<br/>Expert"]
+    C --> V["✅ Verify<br/>Reviewer"]
+    V --> T["🔁 Transfer<br/>Successor"]
+    T --> Q["💬 Ask<br/>Everyone"]
+    Q -.->|"overdue knowledge<br/>goes back to review"| V
 
-| Component | Platform | Live Endpoint | Role |
-| --- | --- | --- | --- |
-| **Web Frontend** | Vercel (`apps/web`) | [`https://brainbridge-nu.vercel.app`](https://brainbridge-nu.vercel.app) | Next.js 15 UI & authenticated `/api/*` reverse proxy |
-| **Login Portal** | Vercel (`apps/web`) | [`https://brainbridge-nu.vercel.app/login`](https://brainbridge-nu.vercel.app/login) | Email/password sign-in & workspace onboarding |
-| **Backend API** | Render (`apps/api`) | [`https://brainbridge-drkv.onrender.com`](https://brainbridge-drkv.onrender.com/api/healthz) | FastAPI REST service, retrieval & DB initialization |
-| **Database** | Neon (`neondb`) | Singapore PostgreSQL + `pgvector` | Multi-tenant relational store, `BYTEA` files & `vector(256)` HNSW index |
+    classDef risk fill:#cf3f3a,stroke:#a8322e,color:#ffffff
+    classDef expert fill:#e8960f,stroke:#b87408,color:#1a2532
+    classDef safe fill:#25836e,stroke:#1f6f5d,color:#ffffff
+    class R risk
+    class C expert
+    class V,T,Q safe
+```
 
-> **Security note:** Browsers only communicate with the Next.js frontend. Direct requests to sign-in or sign-up routes on the FastAPI backend without a valid `x-bb-visitor` HMAC signature (`PROXY_SECRET`) are rejected with HTTP `403`.
+## What it does
 
----
+| | Feature | What you get |
+| :---: | --- | --- |
+| ⚠️ | **Risk score** | Every area gets a score, and the reasons for it in plain words. |
+| 🎙️ | **AI interview** | By voice or by typing. Vague answers get one follow-up question, and topics already covered are skipped. |
+| 📄 | **Handover document** | Steps, exceptions, contacts, tools and open gaps, with the transcript as evidence. Print to PDF or download for Word. |
+| ✅ | **Review** | A reviewer approves, asks for changes or rejects. Nobody can verify what they own or wrote. |
+| 🔁 | **Transfer plans** | Tasks, evidence and a due date. Someone other than the successor confirms that they are ready. |
+| 💬 | **Assistant** | Verified knowledge comes first, uploaded documents are marked as unverified, and without evidence it says so. |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U["Browser (Next.js 15 + React 19)"] -->|"HTTPS + HttpOnly Cookie"| W["Vercel Frontend (apps/web)"]
-    W -->|"/api/* rewrite + signed x-bb-visitor"| A["Render FastAPI API (apps/api)"]
-    A -->|"psycopg3 + pgvector"| DB[("Neon PostgreSQL (neondb)")]
-    A -.->|"Optional LLM (with fallback)"| AI["Gemini / Groq + bb-rules-engine v1.0"]
-    A -.->|"Optional Email"| SMTP["SMTP Delivery"]
+    B["Browser"] -->|"HTTPS, HttpOnly cookie"| W["Website<br/>Next.js 15 · React 19<br/>Vercel"]
+    W -->|"/api/* passed on<br/>sign-in requests signed"| A["API<br/>FastAPI · Python 3.12<br/>Render"]
+    A -->|"psycopg 3"| D[("Database<br/>PostgreSQL · pgvector<br/>Neon")]
+    A -.->|"optional"| L["Gemini, then Groq"]
+    A -.->|"optional"| M["Email over SMTP"]
+
+    classDef web fill:#25836e,stroke:#1f6f5d,color:#ffffff
+    classDef api fill:#1a2532,stroke:#40c9ac,color:#ffffff
+    classDef data fill:#e8960f,stroke:#b87408,color:#1a2532
+    classDef ext fill:#5d6875,stroke:#8a939d,color:#ffffff
+    class B,L,M ext
+    class W web
+    class A api
+    class D data
 ```
 
-- **Zero separate worker or Redis required:** Schema setup runs atomically on startup (`pg_advisory_xact_lock`), documents are chunked and indexed in PostgreSQL (`vector(256)` + HNSW cosine index), and overdue knowledge reviews are computed cleanly on read.
-- **Deterministic resilience:** If `GEMINI_API_KEY` and `GROQ_API_KEY` are unset or an external LLM call fails, interviews and grounded retrieval seamlessly fall back to `bb-rules-engine v1.0`.
+- **One database, no extra services.** Text, vectors and uploaded files all live in PostgreSQL. There is no Redis and no separate worker.
+- **The API creates its own tables** from [`schema.sql`](apps/api/app/schema.sql) when it starts, and keeps existing data.
+- **It works without any AI key.** Built-in rules run the interview, and the assistant quotes stored text.
 
----
+### What happens in an interview
 
-## Key Capabilities
-
-- **Voice & Typed AI Interviews (`/interview`):** Adaptive gap-tracking interviews (Web Speech API voice-to-text or typed answers) that automatically synthesize structured handover packages (steps, exceptions, contacts, tools, readiness gaps, and transcripts).
-- **Peer Verification & Versioning (`/knowledge`, `/review`):** Structured Draft → Review → Verified lifecycle with immutable version history; enforces separation of duties so authors cannot self-approve their own items.
-- **Permission-Aware Hybrid Assistant (`/assistant`):** Combines lexical search with `pgvector` cosine similarity (`256d`), prioritizes verified knowledge over unverified document chunks with inline citations, and strictly excludes `Restricted` records from external LLM prompts.
-- **Continuity Risk Engine (`/risk`, `/dashboard`):** Quantifies single-point-of-failure knowledge concentration, missing backups/successors, documentation gaps, and staleness across critical areas.
-- **Successor Transfer Plans & Handovers (`/transfers`, `/handover`):** Milestone checklists with evidence tracking, reviewer sign-off, and exportable handover documents (`.pdf` / `.docx`).
-- **Tenant Isolation & Hardened Auth (`/admin`, `/account`):** Multi-tenant `organization_id` scoping on every table and query, `scrypt` password hashing, signed `HttpOnly` sessions with server-side revocation (`revoked_sessions`), HMAC-signed proxy visitor headers, and replay-protected rate limiting (`login_attempts`).
-
-<details>
-<summary><strong>Explore Backend Routers & Frontend Routes</strong></summary>
-
-#### Backend API Modules (`apps/api/app/routers/`)
-- `auth.py` — sign-in, sign-out, session check, device tokens
-- `signup.py` — self-service workspace creation & email token verification
-- `account.py` — profile updates, password changes, password reset links
-- `org.py` — organization administration, member roles, invitations, demo reset
-- `knowledge.py` — knowledge items, versions, verification workflow
-- `interviews.py` — interactive interview sessions, turns, synthesis
-- `documents.py` — PDF/text upload (`BYTEA` storage), chunking, linking, download
-- `assistant.py` — hybrid retrieval (`pgvector` + lexical) and grounded answers
-- `risk.py` — organizational continuity risk scoring & drilldowns
-- `transfers.py` — expertise transfer plans & successor task evidence
-- `dashboard.py` — overview metrics, navigation summaries, audit timeline
-- `handover.py` — structured handover export summaries
-
-#### Frontend Pages (`apps/web/src/app/`)
-- `/` Dashboard · `/knowledge` Repository · `/interview` AI Interviews · `/documents` Document Library · `/review` Review Queue · `/risk` Risk Radar · `/transfers` Transfer Plans · `/assistant` Grounded Assistant · `/handover` Handover Packs · `/admin` Administration · `/account` Account Settings · `/login`, `/signup`, `/join`, `/verify`, `/forgot`, `/reset`
-
-</details>
-
----
-
-## Repository Layout
-
-```text
-apps/api/              FastAPI backend, schema (app/schema.sql), seed/manage CLIs & ASGI entrypoint (index.py)
-apps/web/              Next.js 15 + React 19 + TypeScript frontend and /api/* proxy middleware
-database/              Database architecture notes and unused future design drafts (do not apply manually)
-docs/                  LOCAL_SETUP.md, DEPLOYMENT.md, and DEMO.md
-infrastructure/        Container and deployment infrastructure files
-tests/                 Python security/product tests, Node E2E/proxy tests, and Playwright browser suites
-docker-compose.yml     Optional local PostgreSQL 16 + pgvector container
-.env.example           Complete documented environment template
-requirements.txt       References pinned API runtime dependencies in apps/api/requirements.txt
+```mermaid
+sequenceDiagram
+    autonumber
+    actor E as Expert
+    participant A as API
+    participant L as Gemini or Groq
+    participant R as Built-in rules
+    actor V as Reviewer
+    E->>A: Starts an interview about a topic
+    A-->>E: First question
+    loop Until 7 topics are covered, or 10 questions
+        E->>A: Answer, typed or spoken
+        A->>L: Asks for the next question, if a key is set
+        alt Usable reply
+            L-->>A: Next question
+        else No key, error or invalid reply
+            A->>R: Takes over
+            R-->>A: Next question
+        end
+        A-->>E: Next question
+    end
+    E->>A: Finishes
+    A-->>E: Handover document, with open gaps marked
+    A->>V: Appears in the review queue
+    V->>A: Approves, requests changes or rejects
 ```
 
----
+The seven topics are purpose and trigger, steps, exceptions, people, tools, successor readiness, and lessons learned.
 
-## Quick Start (Local Development)
+### The life of a knowledge item
 
-**Prerequisites:** Python **3.12**, Node.js **22+**, and optionally PostgreSQL 16+ with `pgvector` *(if `DATABASE_URL` is omitted locally, FastAPI automatically starts an embedded PostgreSQL instance in `apps/api/.pgdata` and saves emails as `.txt` files in `apps/api/.outbox/`)*.
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Draft: written by hand
+    [*] --> Review: from an interview
+    Draft --> Review: submit
+    Review --> Draft: request changes
+    Review --> Verified: approve
+    Review --> Rejected: reject
+    Verified --> Review: content edited
+    Verified --> Outdated: mark outdated
+    Outdated --> Review: submit again
+    Rejected --> Draft: restore
+```
 
-### 1. Install Dependencies
+Verified items are due for another check after 90 days by default. An Admin can choose 30, 60, 90 or 180. Items can also be archived and restored, and earlier versions stay readable.
+
+### How risk is scored
+
+| Factor | Weight | | Goes up when |
+| --- | :---: | --- | --- |
+| **Expertise** | 30% | `██████` | one person owns most of the area |
+| **Backup** | 30% | `██████` | nobody else could take over |
+| **Documentation** | 20% | `████` | topics are missing |
+| **Freshness** | 20% | `████` | nothing was verified lately |
+
+| 🟢 Low | 🟡 Medium | 🟠 High | 🔴 Critical |
+| :---: | :---: | :---: | :---: |
+| below 35 | 35 to 54 | 55 to 69 | 70 and above |
+
+It is a fixed formula, not a prediction: see [`risk.py`](apps/api/app/routers/risk.py). A verified successor counts as a second expert, so finishing a transfer lowers the score.
+
+## Who can do what
+
+| | Employee | Successor | HR | Reviewer | Manager | Admin |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Write knowledge, give interviews, upload, ask | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Plan transfers, request interviews | | | ✅ | ✅ | ✅ | ✅ |
+| See the risk of every area | | | ✅ | ✅ | ✅ | ✅ |
+| Verify knowledge and readiness | | | | ✅ | ✅ | ✅ |
+| See all Restricted items | | | | ✅ | ✅ | ✅ |
+| Manage people and settings | | | | | | ✅ |
+
+Owners always see their own Restricted items. Nobody can verify their own knowledge or their own readiness, including Admins.
+
+## Security
+
+- **Separate organizations.** Data is read within the signed-in person's organization, checked on the server.
+- **Restricted stays restricted.** The item, its documents and its title are hidden from people without access, in search, answers and activity too.
+- **Accounts.** Passwords are hashed with scrypt. Sessions are signed, HTTP-only and can be ended on the server. Sign-in and sign-up attempts are limited.
+- **Signed proxy.** In production, the API refuses sign-in and sign-up requests that did not come through the website.
+- **AI under control.** With a key set, interview answers go to the AI provider unless an Admin turns that off. AI-written assistant answers are off until an Admin turns them on, and Restricted items are never sent for them.
+
+## Quick start
+
+You need **Python 3.12** and **Node.js 22**. No keys, accounts or database: the API brings its own PostgreSQL for development, filled with a demo company.
+
+**1. Install once**
 
 <details open>
-<summary><strong>Windows PowerShell</strong></summary>
+<summary><b>Windows PowerShell</b></summary>
 
 ```powershell
-python -m venv .venv
+git clone https://github.com/AkshatMishra007/BrainBridge.git
+cd BrainBridge
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r apps/api/requirements-dev.txt
-
 cd apps/web
 npm ci
 cd ../..
@@ -133,159 +191,144 @@ cd ../..
 </details>
 
 <details>
-<summary><strong>macOS / Linux / Git Bash</strong></summary>
+<summary><b>macOS, Linux or Git Bash</b></summary>
 
 ```bash
+git clone https://github.com/AkshatMishra007/BrainBridge.git
+cd BrainBridge
 python3.12 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate          # Git Bash: source .venv/Scripts/activate
 pip install -r apps/api/requirements-dev.txt
-
-cd apps/web
-npm ci
-cd ../..
+cd apps/web && npm ci && cd ../..
 ```
 
 </details>
 
-*(For slim runtime/production Python packages without dev/test tooling, use `pip install -r apps/api/requirements.txt`.)*
+**2. Start both parts**, each in its own terminal, from the repository folder
 
-### 2. Run Backend & Frontend (Two Terminals)
-
-**Terminal 1 — FastAPI Backend (`http://127.0.0.1:8000`):**
-
-```powershell
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-cd apps\api
+```bash
+# Terminal 1: API and database. Activate .venv first, as above.
+cd apps/api
 uvicorn index:app --port 8000 --reload
 ```
 
 ```bash
-# macOS / Linux / Git Bash
-source .venv/bin/activate
-cd apps/api && uvicorn index:app --port 8000 --reload
-```
-
-**Terminal 2 — Next.js Frontend (`http://localhost:3000`):**
-
-```bash
+# Terminal 2: website
 cd apps/web
 npm run dev
 ```
 
-- Web app: [`http://localhost:3000`](http://localhost:3000)
-- API health: [`http://127.0.0.1:8000/api/healthz`](http://127.0.0.1:8000/api/healthz)
-- Swagger docs (local dev only): [`http://127.0.0.1:8000/api/docs`](http://127.0.0.1:8000/api/docs)
+**3. Open <http://localhost:3000>** and sign in with a demo account from [docs/DEMO.md](docs/DEMO.md), or create your own organization. Emails are not sent: each one is saved as a text file in `apps/api/.outbox`.
 
-### 3. Connect Your Own Local PostgreSQL (Optional)
+> [!TIP]
+> `npm run dev` compiles pages while you work, so switching tabs is slower than in the finished website. To present BrainBridge on your machine, use the production build described in [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md#faster-pages-on-your-own-machine).
 
-FastAPI reads process environment variables (`os.environ`), not `.env` files automatically. Set `DATABASE_URL` in the API terminal before starting `uvicorn` (or start Docker with `docker compose up -d`):
+The API lists its endpoints at <http://localhost:8000/api/docs>, on your machine only.
 
-```powershell
-# Windows PowerShell example
-$env:DATABASE_URL = "postgresql://<user>:<password>@127.0.0.1:5432/brainbridge"
-cd apps\api
-..\..\.venv\Scripts\uvicorn.exe index:app --port 8000 --reload
-```
+## Deployment
 
-### 4. Local Production Build (Faster Route Transitions)
-
-```powershell
-# Windows PowerShell (set matching PROXY_SECRET in both API and Web terminals)
-$env:BACKEND_URL = "http://127.0.0.1:8000"
-$env:PROXY_SECRET = "replace-with-at-least-32-random-characters"
-cd apps\web
-npm run build
-npm start
-```
-
-> **Interactive demo guide:** See [docs/DEMO.md](docs/DEMO.md) for seeded demo roles, workspace reset instructions, and a 5-minute product walkthrough.
-
----
-
-## Environment Configuration
-
-See [`.env.example`](.env.example) for the complete template. Never commit `.env`, `.env.local`, database dumps, or API keys.
+| Part | Host | Folder | Address |
+| --- | --- | --- | --- |
+| Website | Vercel | `apps/web` | [brainbridge-nu.vercel.app](https://brainbridge-nu.vercel.app) |
+| API | Render | `apps/api` | [brainbridge-drkv.onrender.com](https://brainbridge-drkv.onrender.com/api/healthz) |
+| Database | Neon | | not public |
 
 <details>
-<summary><strong>Required & Optional Environment Variables</strong></summary>
+<summary><b>Deploy your own copy</b></summary>
 
-| Variable | Service | Required in Prod | Purpose |
-| --- | --- | :---: | --- |
-| `DATABASE_URL` (or `POSTGRES_URL`) | API | Yes | PostgreSQL connection string with `pgvector` enabled |
-| `NODE_ENV` | API & Web | Yes | Set `production` on hosted deployments |
-| `AUTH_SECRET` | API | Yes | 32+ random char key (`openssl rand -hex 32`) for session signing & keyed hashes |
-| `PROXY_SECRET` | API & Web | Yes | Exact same 32+ random char key shared between frontend proxy & FastAPI |
-| `BACKEND_URL` | Web | Yes | Public or internal base URL of the FastAPI backend |
-| `APP_URL` | API | Email | Public `https://` website URL used inside confirmation/invite/reset emails |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | API | Email | SMTP delivery settings (ports `587`/`465` for hosted deployments) |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | API | No | Primary LLM provider (`gemini-3.5-flash-lite` default) |
-| `GROQ_API_KEY`, `GROQ_MODEL` | API | No | Secondary LLM fallback (`llama-3.3-70b-versatile` default) |
-| `DEMO_DATA` | API | No | Set `1` to seed demo workspaces in production; `0` to skip seeding locally |
+1. **Neon:** create a PostgreSQL database. Leave it empty and do not run the files in `database/migrations`: they are a design for later.
+2. **Render**, web service with root directory `apps/api` and Python 3.12:
+   - Build: `pip install -r requirements.txt uvicorn`
+   - Start: `uvicorn index:app --host 0.0.0.0 --port $PORT`
+   - Set `NODE_ENV=production`, `DATABASE_URL`, `AUTH_SECRET` and `PROXY_SECRET`.
+3. **Vercel**, project with root directory `apps/web`: set `BACKEND_URL` to the Render address and `PROXY_SECRET` to **the same value** as on Render.
+4. **First Admin:** with email set up, create the organization on the website. Without email, use the command in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+Keep the API and the database in the same region. Each page asks the database several questions in a row, so distance adds up.
 
 </details>
 
----
+<details>
+<summary><b>Environment variables</b></summary>
 
-## Production Deployment (Vercel + Render + Neon)
+| Variable | Where | Needed | Purpose |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | API | Production | PostgreSQL with pgvector |
+| `AUTH_SECRET` | API | Production | Signs sessions. 32 or more random characters |
+| `PROXY_SECRET` | API and website | Production | Proves that a sign-in came through the website. Same value in both |
+| `BACKEND_URL` | Website | Production | Address of the API |
+| `NODE_ENV` | API | Production | `production` |
+| `APP_URL` | API | For email | Public `https://` address of the website, used in links |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | API | For email | Confirmations, invitations and password resets |
+| `GEMINI_API_KEY`, `GROQ_API_KEY` | API | Optional | AI for interviews and written answers. Gemini is tried first |
+| `DEMO_DATA` | API | Optional | `1` adds the demo companies to a new production database. Their password is public |
 
-BrainBridge runs cleanly with **Neon PostgreSQL (`pgvector`)**, **Render** (FastAPI backend), and **Vercel** (Next.js frontend) — or as two Vercel projects. Keep the API service and Neon database in the **same cloud region** for low latency.
+Create a secret with `openssl rand -hex 32`. Never commit real values. The API reads environment variables, not a `.env` file. All settings: [`.env.example`](.env.example).
 
-1. **Neon Database:** Create a PostgreSQL database with the `vector` (`pgvector`) extension enabled in `public`. Do **not** run SQL from `database/migrations/` — FastAPI automatically initializes all 21 tables and indexes from [`apps/api/app/schema.sql`](apps/api/app/schema.sql) on startup using `pg_advisory_xact_lock`.
-2. **Render Web Service (`apps/api`):**
-   - **Root Directory:** `apps/api`
-   - **Build Command:** `pip install -r requirements.txt uvicorn` *(since `apps/api/requirements.txt` omits `uvicorn` for Vercel runtimes)*
-   - **Start Command:** `uvicorn index:app --host 0.0.0.0 --port $PORT`
-   - Set `DATABASE_URL`, `NODE_ENV=production`, `AUTH_SECRET`, `PROXY_SECRET`, optional `APP_URL` / `SMTP_*`, and optional `GEMINI_API_KEY` / `GROQ_API_KEY`.
-3. **Vercel Website Project (`apps/web`):**
-   - **Root Directory:** `apps/web`
-   - Set `BACKEND_URL` to your Render service URL and `PROXY_SECRET` to the **exact same** secret configured on Render.
-4. **First Admin Without SMTP (CLI):**
-   ```bash
-   cd apps/api && python -m app.manage create-workspace --organization "Your Company" --name "Your Name" --email you@company.com
-   ```
+</details>
 
-Full checklist and backup/restore notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [database/README.md](database/README.md).
+## Project structure
 
----
-
-## Testing & Verification
+```text
+BrainBridge/
+├── apps/
+│   ├── api/            FastAPI service
+│   │   ├── index.py       entry point
+│   │   └── app/           routers, interview engine, retrieval, schema.sql
+│   └── web/            Next.js website
+│       └── src/           pages, components, hooks
+├── tests/              product, security, HTTP and browser tests
+├── docs/               setup, deployment, demo
+├── database/           notes, and a design for later
+└── infrastructure/     Docker files
+```
 
 <details>
-<summary><strong>Run Backend, Frontend, Security & Browser Suites</strong></summary>
+<summary><b>API modules</b></summary>
+
+| Module in [`routers/`](apps/api/app/routers) | Covers |
+| --- | --- |
+| `auth`, `signup`, `account` | Sign-in, new organizations, passwords, invitations, people |
+| `knowledge`, `documents` | Items, versions, review decisions, uploads and evidence links |
+| `interviews`, `handover` | Questions and answers, handover documents, Word export |
+| `risk`, `transfers` | Scores, transfer plans, tasks, readiness |
+| `assistant` | Questions, saved answers, feedback |
+| `dashboard`, `org` | Overview, activity, organization settings |
+
+</details>
+
+## Tests
+
+The suite covers permissions, separation between organizations, sign-in limits, uploads, upgrades of older databases and complete user journeys in a browser.
 
 ```bash
-# 1. Python security & product tests (uses isolated temporary databases)
-python -m pytest tests/product tests/security
-
-# 2. Frontend TypeScript check & production build
-cd apps/web && npm run typecheck
-BACKEND_URL=http://127.0.0.1:8000 PROXY_SECRET=0123456789abcdef0123456789abcdef npm run build
-
-# 3. Node E2E API & security routing tests
-node --test tests/security/backend-url.test.mjs
-BASE_URL=http://127.0.0.1:8000 node --test tests/e2e/e2e-api.test.mjs
-BASE_URL=http://127.0.0.1:8000 node --test tests/security/restricted-titles.test.mjs
-node --test tests/security/login-proxy.test.mjs
-
-# 4. Playwright browser navigation & journey tests (install Chromium once)
-pip install playwright && python -m playwright install chromium
-BASE_URL=http://127.0.0.1:3000 python -m pytest tests/browser/test_navigation.py
-python -m pytest tests/browser/test_journeys.py
+python -m pytest tests                    # API: starts its own temporary databases
+cd apps/web && npm run typecheck          # website
 ```
 
-See [tests/README.md](tests/README.md) for `ROUTING_TEST=1` and multi-process test flags.
+HTTP and browser tests need both programs running. The steps are in [tests/README.md](tests/README.md).
 
-</details>
+> [!WARNING]
+> Never point the tests at a real database or a live site. They reset data.
 
----
+## Good to know
 
-## Documentation Index
+- **Voice** uses the browser's speech recognition, which needs Chrome or Edge.
+- **Uploads** can be PDF, DOCX, TXT or MD, up to 20 MB (3 MB if the API runs on Vercel). Scanned pages without text cannot be read.
+- **Search** combines keywords with vectors made from hashed words. That is fast and needs no AI service, but it does not understand synonyms the way a language model does.
 
-| Document | Description |
+## Documentation
+
+| Guide | For |
 | --- | --- |
-| [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) | Detailed local development environment & troubleshooting |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production deployment checklist, limits, previews & backups |
-| [docs/DEMO.md](docs/DEMO.md) | 5-minute interactive demo script & seeded workspace roles |
-| [database/README.md](database/README.md) | Schema lifecycle (`schema.sql`), backups & zero-downtime upgrades |
-| [tests/README.md](tests/README.md) | Full automated test harness guide (Python, Node & Playwright) |
+| [Demo script](docs/DEMO.md) | Presenting BrainBridge in five minutes, with demo accounts |
+| [Local setup](docs/LOCAL_SETUP.md) | Running it on your machine, and fixing common problems |
+| [Deployment](docs/DEPLOYMENT.md) | Hosting, settings and limits |
+| [Database](database/README.md) | Backups, updates and going back |
+| [Tests](tests/README.md) | Running every test |
+
+## Team
+
+Built by **Akshat Mishra** ([@AkshatMishra007](https://github.com/AkshatMishra007)), **Akshat Vassra** and **Divyanshu Lamba**, B.Tech CSE (AI & ML), Dronacharya College of Engineering, Gurugram.
+
+<div align="center"><br><b>People leave. Knowledge shouldn’t.</b></div>
