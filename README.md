@@ -136,12 +136,21 @@ Never commit `.env`, `.env.local`, database dumps, or real API keys.
 # Backend security & product tests (uses temporary throwaway DBs)
 python -m pytest tests
 
+# Node E2E & security routing tests
+node --test tests/security/backend-url.test.mjs
+BASE_URL=http://127.0.0.1:8000 node --test tests/e2e/e2e-api.test.mjs
+BASE_URL=http://127.0.0.1:8000 node --test tests/security/restricted-titles.test.mjs
+
+# Browser tests (optional — install Playwright once in your venv)
+pip install playwright && python -m playwright install chromium
+BASE_URL=http://127.0.0.1:3000 python -m pytest tests/browser/test_navigation.py
+
 # Frontend typecheck & production build
 cd apps/web && npm run typecheck
 BACKEND_URL=http://127.0.0.1:8000 PROXY_SECRET=0123456789abcdef0123456789abcdef npm run build
 ```
 
-See [tests/README.md](tests/README.md) for end-to-end, security, and Playwright browser tests.
+All suites are Windows-compatible (PowerShell / CRLF / ESM `file://` URL handling). See [tests/README.md](tests/README.md) for hosted-mode proxy tests (`login-proxy.test.mjs`), `ROUTING_TEST=1`, and empty-database browser journeys (`test_journeys.py`).
 
 ## Deployment (Vercel & Self-Hosted)
 

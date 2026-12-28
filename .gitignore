@@ -63,3 +63,7 @@ apps/api/.pgdata/
 apps/api/.outbox/
 *.dump
 *.log
+*.bak
+*.orig
+playwright-report/
+test-results/

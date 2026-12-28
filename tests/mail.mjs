@@ -10,7 +10,7 @@ const folders = process.env.MAIL_OUTBOX ? [process.env.MAIL_OUTBOX] : ['apps/api
 export function emailsTo(address) {
   return folders.filter(existsSync)
     .flatMap((folder) => readdirSync(folder).map((name) => ({ name, text: readFileSync(path.join(folder, name), 'utf8') })))
-    .filter((e) => e.text.startsWith(`To: ${address}\n`)).sort((a, b) => a.name.localeCompare(b.name)).map((e) => e.text);
+    .filter((e) => e.text.split(/\r?\n/, 1)[0] === `To: ${address}`).sort((a, b) => a.name.localeCompare(b.name)).map((e) => e.text);
 }
 export function tokenFor(address) {
   const token = emailsTo(address).at(-1)?.match(/\/verify#token=([\w-]+)/)?.[1];

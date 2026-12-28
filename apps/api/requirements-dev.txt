@@ -3,3 +3,6 @@ uvicorn[standard]
 pgserver
 pytest
 httpx
+
+# Optional for browser E2E/navigation tests (tests/browser/):
+# pip install playwright && python -m playwright install chromium

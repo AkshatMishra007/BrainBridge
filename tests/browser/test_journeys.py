@@ -113,6 +113,8 @@ def test_01_a_fresh_environment(world):
 
 
 def test_02_register_and_confirm(world):
+    from playwright.sync_api import expect
+
     ravi = world("ravi", "Ravi Menon")
     ravi.open("/signup")
     ravi.fill(input_auth_name="Ravi Menon", input_auth_org="Menon Looms", input_auth_email=ravi.email, input_auth_password=PASSWORD)
@@ -123,7 +125,7 @@ def test_02_register_and_confirm(world):
     ravi.el("button-auth-submit").click()
     ravi.page.wait_for_url(f"{BASE}/")
     ravi.el("card-onboarding").wait_for()
-    assert "Menon Looms" in ravi.page.content()
+    expect(ravi.page.get_by_text("Admin · Menon Looms")).to_be_visible(timeout=20_000)
     ravi.shot("01-new-workspace")
     ravi.open("/knowledge")
     ravi.el("empty-knowledge").wait_for()

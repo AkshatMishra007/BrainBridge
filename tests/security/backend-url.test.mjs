@@ -9,11 +9,11 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../apps/web');
-const { default: config } = await import(path.join(WEB, 'next.config.mjs'));
+const { default: config } = await import(pathToFileURL(path.join(WEB, 'next.config.mjs')).href);
 const API_URL = 'https://api.example.com', SECRET = 's'.repeat(32);
 const BUILD = 'phase-production-build', START = 'phase-production-server', DEV = 'phase-development-server';
 
@@ -61,7 +61,8 @@ for (const [command, missing] of [['build', 'BACKEND_URL'], ['start', 'BACKEND_U
   test(`next ${command} really stops without ${missing}`, () => {
     const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1', BACKEND_URL: API_URL, PROXY_SECRET: SECRET };
     delete env[missing];
-    const res = spawnSync('npx', ['next', command, ...(command === 'start' ? ['-p', '0'] : [])], { cwd: WEB, env, encoding: 'utf8', timeout: 60_000 });
+    const nextBin = path.join(WEB, 'node_modules/next/dist/bin/next');
+    const res = spawnSync(process.execPath, [nextBin, command, ...(command === 'start' ? ['-p', '0'] : [])], { cwd: WEB, env, encoding: 'utf8', timeout: 60_000 });
     assert.equal(res.error, undefined, 'it ended by itself');
     assert.notEqual(res.status, 0);
     assert.match(res.stdout + res.stderr, new RegExp(`${missing} is not set`));
