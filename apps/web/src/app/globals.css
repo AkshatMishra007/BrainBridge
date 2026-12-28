@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 41 33% 96%;
+    --foreground: 212 31% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 212 31% 15%;
+    --border: 40 19% 87%;
+    --input: 40 19% 82%;
+    --ring: 168 56% 36%;
+    --primary: 168 56% 33%;
+    --primary-foreground: 44 44% 98%;
+    --primary-soft: 168 46% 94%;
+    --secondary: 38 27% 91%;
+    --secondary-foreground: 212 31% 15%;
+    --muted: 40 24% 93%;
+    --muted-foreground: 214 12% 44%;
+    --accent: 38 91% 55%;
+    --accent-foreground: 212 42% 14%;
+    --destructive: 2 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 56% 38%;
+    --info: 205 72% 47%;
+    --violet: 262 58% 58%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 31% 15%;
+    --app-font-sans: var(--font-dm-sans), 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --app-font-mono: var(--font-space-mono), 'Space Mono', monospace;
+    --radius: 0.9rem;
+    --overlay: 210 24% 17%;
+    --shadow-ink: 212 31% 15%;
+    --sidebar-from: 42 40% 98%;
+    --sidebar-to: 40 27% 94%;
+    --auth-to: 40 27% 93%;
+  }
+
+  .dark {
+    --background: 213 26% 12%;
+    --foreground: 42 33% 96%;
+    --card: 212 24% 16%;
+    --card-foreground: 42 33% 96%;
+    --border: 211 17% 26%;
+    --input: 211 17% 31%;
+    --ring: 168 56% 52%;
+    --primary: 168 56% 52%;
+    --primary-foreground: 213 26% 12%;
+    --primary-soft: 168 30% 22%;
+    --secondary: 212 19% 23%;
+    --secondary-foreground: 42 33% 96%;
+    --muted: 212 19% 21%;
+    --muted-foreground: 213 13% 70%;
+    --accent: 38 91% 58%;
+    --accent-foreground: 213 30% 12%;
+    --destructive: 2 70% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 50% 50%;
+    --info: 205 70% 60%;
+    --violet: 262 58% 66%;
+    --popover: 212 24% 16%;
+    --popover-foreground: 42 33% 96%;
+    --overlay: 216 40% 4%;
+    --shadow-ink: 216 40% 3%;
+    --sidebar-from: 212 25% 14%;
+    --sidebar-to: 213 27% 11%;
+    --auth-to: 213 27% 10%;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  html {
+    background: hsl(var(--background));
+  }
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--app-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+/* ============================ motion ============================ */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes draw-line {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / .35); }
+  70% { box-shadow: 0 0 0 9px hsl(var(--primary) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+}
+@keyframes sheen {
+  0% { background-position: -180% 0; }
+  100% { background-position: 180% 0; }
+}
+
+/* It starts invisible and runs on every change of tab, so it has to be short: until it ends, people wait for the page. */
+.animate-rise {
+  animation: rise-in .2s cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.animate-line {
+  animation: draw-line .8s cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform;
+}
+.animate-float { animation: float-slow 6.5s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.6s cubic-bezier(.4,0,.2,1) infinite; }
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 70px;
+}
+
+.delay-1 { animation-delay: 20ms; }
+.delay-2 { animation-delay: 40ms; }
+.delay-3 { animation-delay: 60ms; }
+.delay-4 { animation-delay: 80ms; }
+.delay-5 { animation-delay: 100ms; }
+.delay-6 { animation-delay: 120ms; }
+
+/* ======================= surfaces & depth ======================= */
+.mesh {
+  background-image:
+    radial-gradient(55rem 28rem at 112% -12%, hsl(var(--primary) / .13), transparent 62%),
+    radial-gradient(42rem 24rem at -12% -4%, hsl(var(--accent) / .17), transparent 58%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(hsl(var(--border) / .75) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.card-pop {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-ink) / .04),
+    0 14px 34px -14px hsl(var(--shadow-ink) / .18);
+}
+
+.card-hover {
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease, border-color .32s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: hsl(var(--primary) / .38);
+  box-shadow:
+    0 2px 4px hsl(var(--shadow-ink) / .05),
+    0 22px 44px -18px hsl(var(--primary) / .30);
+}
+
+/* ========================= brand gradients ======================= */
+.gradient-primary { background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(172 58% 43%)); }
+.gradient-accent { background-image: linear-gradient(135deg, hsl(44 92% 59%), hsl(28 88% 56%)); }
+.gradient-ink { background-image: linear-gradient(160deg, hsl(210 30% 21%), hsl(212 36% 12%)); }
+.dark .gradient-ink { background-image: linear-gradient(160deg, hsl(212 28% 19%), hsl(214 34% 9%)); }
+
+.surface-sidebar { background-image: linear-gradient(180deg, hsl(var(--sidebar-from)), hsl(var(--sidebar-to))); }
+.surface-auth { background-image: linear-gradient(160deg, hsl(var(--sidebar-from)), hsl(var(--auth-to))); }
+
+.text-gradient {
+  background-image: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(172 58% 43%) 44%, hsl(28 88% 56%) 118%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-primary {
+  box-shadow: 0 0 0 5px hsl(var(--primary) / .10), 0 10px 26px -10px hsl(var(--primary) / .55);
+}
+
+.sheen {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    hsl(0 0% 100% / .45) 42%,
+    transparent 62%
+  );
+  background-size: 220% 100%;
+  animation: sheen 2.8s linear infinite;
+}
+
+.dark .mesh {
+  background-image:
+    radial-gradient(55rem 28rem at 112% -12%, hsl(var(--primary) / .10), transparent 62%),
+    radial-gradient(42rem 24rem at -12% -4%, hsl(var(--accent) / .07), transparent 58%);
+}
+.dark .sheen {
+  background-image: linear-gradient(100deg, transparent 20%, hsl(0 0% 100% / .08) 42%, transparent 62%);
+}
+.dark .card-pop {
+  box-shadow: 0 1px 0 hsl(0 0% 100% / .03) inset, 0 1px 2px hsl(var(--shadow-ink) / .4), 0 14px 34px -14px hsl(var(--shadow-ink) / .7);
+}
+
+/* ============================== misc ============================= */
+.signal-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / .30) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / .30) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .022;
+}
+.dark .noise::after {
+  opacity: .012;
+  z-index: 50;
+  background-color: currentColor;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+html.dark { color-scheme: dark; }
+.dark .signal-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / .22) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / .22) 1px, transparent 1px);
+}
+.dark .dot-grid { background-image: radial-gradient(hsl(var(--border) / .6) 1px, transparent 1px); }
+.dark ::selection { background: hsl(var(--primary) / .35); }
+
+/* Print: handover documents print as clean A4 pages without app chrome. */
+@media print {
+  @page { size: A4; margin: 16mm; }
+  [data-print-hide], .no-print { display: none !important; }
+  html, html.dark {
+    color-scheme: light !important;
+    --background: 0 0% 100%; --foreground: 212 31% 15%; --card: 0 0% 100%; --card-foreground: 212 31% 15%;
+    --border: 40 19% 87%; --input: 40 19% 82%; --ring: 168 56% 36%; --primary: 168 56% 33%;
+    --primary-foreground: 44 44% 98%; --primary-soft: 168 46% 94%; --secondary: 38 27% 91%;
+    --secondary-foreground: 212 31% 15%; --muted: 40 24% 93%; --muted-foreground: 214 12% 44%;
+    --accent: 38 91% 55%; --accent-foreground: 212 42% 14%; --destructive: 2 72% 51%;
+    --success: 158 56% 38%; --info: 205 72% 47%; --violet: 262 58% 58%;
+    --popover: 0 0% 100%; --popover-foreground: 212 31% 15%; --shadow-ink: 212 31% 15%;
+  }
+  body { background: #fff !important; color: hsl(212 31% 15%) !important; }
+  .noise::after { display: none !important; }
+  .print-doc { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  .print-doc section { break-inside: avoid; }
+}

@@ -1,0 +1,4 @@
+# Canonical API runtime dependencies live in apps/api/requirements.txt
+# (kept pinned there for Vercel Python runtime compatibility).
+# For local development and tests, install apps/api/requirements-dev.txt instead.
+-r apps/api/requirements.txt

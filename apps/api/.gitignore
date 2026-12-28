@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.pgdata/
+
+.vercel
+.env*
+
+# emails saved during development (see app/mailer.py)
+.outbox/
