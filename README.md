@@ -21,6 +21,8 @@ Capture what experts know, have it verified, and hand it to the person who takes
 
 [How it works](#how-it-works) · [Features](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Deployment](#deployment) · [Tests](#tests) · [Docs](#documentation)
 
+**Live App:** [brainbridge-nu.vercel.app](https://brainbridge-nu.vercel.app) · **API Health:** [brainbridge-drkv.onrender.com/api/healthz](https://brainbridge-drkv.onrender.com/api/healthz)
+
 </div>
 
 ---
@@ -327,8 +329,8 @@ HTTP and browser tests need both programs running. The steps are in [tests/READM
 | [Database](database/README.md) | Backups, updates and going back |
 | [Tests](tests/README.md) | Running every test |
 
-## Team
+## Developed by
 
-Built by **Akshat Mishra** ([@AkshatMishra007](https://github.com/AkshatMishra007)), **Akshat Vassra** and **Divyanshu Lamba**, B.Tech CSE (AI & ML), Dronacharya College of Engineering, Gurugram.
+**Akshat Mishra** ([@AkshatMishra007](https://github.com/AkshatMishra007)), B.Tech CSE (AI & ML), Dronacharya College of Engineering, Gurugram.
 
 <div align="center"><br><b>People leave. Knowledge shouldn’t.</b></div>
